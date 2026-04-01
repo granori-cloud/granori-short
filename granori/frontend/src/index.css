@@ -1,0 +1,80 @@
+/* ============================================================
+   Estilos globales — Granori Short
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS globales */
+:root {
+  --color-primary: #14b8a6;
+  --color-accent:  #f97316;
+  --color-bg:      #020f0e;
+  --color-surface: #0d2420;
+  --color-border:  rgba(20, 184, 166, 0.2);
+}
+
+/* Estilos base */
+@layer base {
+  body {
+    @apply font-body bg-[#020f0e] text-slate-100 antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+/* Componentes reutilizables */
+@layer components {
+  /* Botón principal */
+  .btn-primary {
+    @apply bg-granori-500 hover:bg-granori-400 text-white font-display font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:shadow-[0_0_24px_rgba(20,184,166,0.4)]
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Botón secundario / outline */
+  .btn-outline {
+    @apply border border-granori-500/40 hover:border-granori-500
+           text-granori-400 hover:text-granori-300
+           font-body font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 text-sm;
+  }
+
+  /* Input principal */
+  .input-url {
+    @apply w-full bg-[#0d2420] border border-granori-900/60
+           focus:border-granori-500 focus:ring-2 focus:ring-granori-500/20
+           text-slate-100 placeholder-slate-500 font-mono text-sm
+           rounded-xl px-4 py-4 outline-none transition-all duration-200;
+  }
+
+  /* Tarjeta de superficie */
+  .card {
+    @apply bg-[#0a1f1c] border border-granori-900/40 rounded-2xl p-6;
+  }
+}
+
+/* Efectos de fondo decorativo */
+.bg-glow {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(20,184,166,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(249,115,22,0.06) 0%, transparent 60%);
+}
+
+/* Texto con gradiente de marca */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #14b8a6 0%, #5eead4 50%, #fb923c 100%);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #020f0e; }
+::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #14b8a6; }

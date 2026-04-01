@@ -1,0 +1,29 @@
+# ============================================================
+# render.yaml — Configuración de despliegue en Render.com
+# Para desplegar el backend como Web Service
+# ============================================================
+
+services:
+  - type: web
+    name: granori-short-api
+    env: node
+    plan: free          # Cambiar a 'starter' en producción
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: BASE_URL
+        value: https://granori.link   # <-- Cambiar a tu dominio real
+      - key: FRONTEND_URL
+        value: https://granori.link
+      - key: DB_PATH
+        value: /var/data/granori.db
+    disk:
+      name: granori-db
+      mountPath: /var/data
+      sizeGB: 1
